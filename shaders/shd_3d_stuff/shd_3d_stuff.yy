@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_3d_stuff",
+  "name":"shd_3d_stuff",
+  "parent":{
+    "name":"3DTutorialSSAO",
+    "path":"3DTutorialSSAO.yyp",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

@@ -1,0 +1,10 @@
+{
+  "FolderOrderSettings":[],
+  "ResourceOrderSettings":[
+    {"name":"obj_camera","order":1,"path":"objects/obj_camera/obj_camera.yy",},
+    {"name":"obj_spawner","order":4,"path":"objects/obj_spawner/obj_spawner.yy",},
+    {"name":"shd_3d_stuff","order":2,"path":"shaders/shd_3d_stuff/shd_3d_stuff.yy",},
+    {"name":"ground_wireframe","order":3,"path":"sprites/ground_wireframe/ground_wireframe.yy",},
+    {"name":"spr_ship_colormap","order":14,"path":"sprites/spr_ship_colormap/spr_ship_colormap.yy",},
+  ],
+}
