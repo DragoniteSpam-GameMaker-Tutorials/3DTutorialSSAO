@@ -22,7 +22,12 @@ surface_reset_target();
 shader_reset();
 
 
+
+draw_surface(ssao_surf_main, 0, 0);
+
+gpu_set_blendmode_ext(bm_dest_colour, bm_zero);
 draw_surface(ssao_surf, 0, 0);
+gpu_set_blendmode(bm_normal);
 
 
 

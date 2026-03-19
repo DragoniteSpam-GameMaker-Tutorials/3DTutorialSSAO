@@ -47,5 +47,42 @@ void main()
 	vec3 view_normal = GetVSNormalFromSource(v_vTexcoord);
     vec3 view_position = GetVSPositionFromSource(v_vTexcoord);
 	
-	gl_FragColor = vec4(view_normal, 1);
+	int noise_x = int(mod(gl_FragCoord.x - 0.5, 4.0));
+	int noise_y = int(mod(gl_FragCoord.y - 0.5, 4.0));
+	
+	vec3 random_tangent = u_ssao_noise[noise_x + (noise_y * 4)];
+	
+	vec3 tangent = normalize(random_tangent - view_normal * dot(random_tangent, view_normal));
+	vec3 bitangent = cross(view_normal, tangent);
+	mat3 tbn = mat3(tangent, bitangent, view_normal);
+	
+	float occlusion_total = 0.0;
+	
+	for (int i = 0; i < u_ssao_sample_count; i++) {
+		vec3 sample = u_ssao_samples[i];
+		vec3 sample_position = tbn * sample;
+		
+		sample_position = view_position + sample_position * u_ssao_radius;
+		
+		
+		vec4 sample_screen_space = vec4(sample_position, 1);
+		sample_screen_space = u_ssao_proj_mat * sample_screen_space;
+		
+		sample_screen_space.xyz /= sample_screen_space.w;
+		sample_screen_space.xy = (sample_screen_space.xy * 0.5) + 0.5;
+		
+		vec3 sample_in_view_space = GetVSPositionFromSource(sample_screen_space.xy);
+		
+		
+		if (sample_position.z + u_ssao_bias <= sample_in_view_space.z) {
+			occlusion_total += 1.0;
+		} else {
+			occlusion_total += 0.0;
+		}
+	}
+	
+	occlusion_total /= float(u_ssao_sample_count);
+	
+	
+	gl_FragColor = vec4(vec3(occlusion_total), 1);
 }
