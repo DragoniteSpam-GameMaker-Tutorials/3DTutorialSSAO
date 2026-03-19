@@ -1,4 +1,22 @@
+if (!surface_exists(ssao_surf_main)) {
+	ssao_surf_main = surface_create(W, H);
+}
+
+if (!surface_exists(ssao_surf_normal)) {
+	ssao_surf_normal = surface_create(W, H);
+}
+
+if (!surface_exists(ssao_surf)) {
+	ssao_surf = surface_create(W, H);
+}
+
+if (!surface_exists(ssao_surf_blur)) {
+	ssao_surf_blur = surface_create(W, H);
+}
+
 gpu_set_cullmode(cull_counterclockwise);
+surface_set_target(ssao_surf_main);
+surface_set_target_ext(1, ssao_surf_normal);
 
     draw_clear(c_black);
 
@@ -29,13 +47,14 @@ gpu_set_cullmode(cull_counterclockwise);
         matrix_set(matrix_world, spawns[i].matrix);
         vertex_submit(spawns[i].mesh, pr_trianglelist, -1);
     }
-
+	
     // water needs to be transparent! draw it after everything else
     matrix_set(matrix_world, matrix_build_identity());
 
     vertex_submit(water, pr_trianglelist, -1);
     
-    shader_reset();
+surface_reset_target();
+shader_reset();
 
 gpu_set_ztestenable(false);
 gpu_set_zwriteenable(false);

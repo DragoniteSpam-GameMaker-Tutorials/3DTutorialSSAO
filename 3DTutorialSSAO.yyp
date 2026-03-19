@@ -36,6 +36,7 @@
     {"id":{"name":"obj_spawner","path":"objects/obj_spawner/obj_spawner.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
     {"id":{"name":"shd_3d_stuff","path":"shaders/shd_3d_stuff/shd_3d_stuff.yy",},},
+    {"id":{"name":"shd_ssao","path":"shaders/shd_ssao/shd_ssao.yy",},},
     {"id":{"name":"ground_wireframe","path":"sprites/ground_wireframe/ground_wireframe.yy",},},
     {"id":{"name":"spr_ship_colormap","path":"sprites/spr_ship_colormap/spr_ship_colormap.yy",},},
   ],

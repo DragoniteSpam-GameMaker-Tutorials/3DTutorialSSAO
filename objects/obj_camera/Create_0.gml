@@ -45,7 +45,20 @@ pitch = 0;
 window_set_size(W, H);
 surface_resize(application_surface, W, H);
 window_center();
-//application_surface_draw_enable(false);
+application_surface_draw_enable(false);
 
 view_mat = matrix_build_identity();
 proj_mat = matrix_build_identity();
+
+ssao_surf_main = surface_create(W, H);
+ssao_surf_normal = surface_create(W, H);
+ssao_surf = surface_create(W, H);
+ssao_surf_blur = surface_create(W, H);
+
+ssao_enabled = true;
+ssao_sample_count = 50;
+ssao_radius = 1;
+ssao_bias = 0.01;
+
+ssao_blur_size = 4;
+ssao_blur_sample_count = 16;
