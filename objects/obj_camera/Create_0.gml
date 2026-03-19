@@ -60,5 +60,46 @@ ssao_sample_count = 50;
 ssao_radius = 1;
 ssao_bias = 0.01;
 
+ssao_noise = array_create(16 * 3);
+
+for (var i = 0; i < array_length(ssao_noise); i += 3) {
+	var random_x = random_range(-1, 1);
+	var random_y = random_range(-1, 1);
+	var random_z = 0;
+	
+	var mag = point_distance_3d(0, 0, 0, random_x, random_y, random_z);
+	random_x /= mag;
+	random_y /= mag;
+	random_z /= mag;
+	
+	ssao_noise[i + 0] = random_x;
+	ssao_noise[i + 1] = random_y;
+	ssao_noise[i + 2] = random_z;
+}
+
+#macro MAX_SSAO_SAMPLE_COUNT 128
+
+ssao_samples = array_create(MAX_SSAO_SAMPLE_COUNT * 3);
+
+for (var i = 0; i < array_length(ssao_samples); i += 3) {
+	var random_x = random_range(-1, 1);
+	var random_y = random_range(-1, 1);
+	var random_z = random_range(0, 1);
+	
+	var mag = point_distance_3d(0, 0, 0, random_x, random_y, random_z);
+	random_x /= mag;
+	random_y /= mag;
+	random_z /= mag;
+	
+	mag = random_range(0.1, 1);
+	random_x *= mag;
+	random_y *= mag;
+	random_z *= mag;
+	
+	ssao_samples[i + 0] = random_x;
+	ssao_samples[i + 1] = random_y;
+	ssao_samples[i + 2] = random_z;
+}
+
 ssao_blur_size = 4;
 ssao_blur_sample_count = 16;

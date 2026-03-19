@@ -5,6 +5,14 @@ surface_set_target(ssao_surf);
 	shader_set_uniform_f(shader_get_uniform(shd_ssao, "u_zfar"), FAR);
 	shader_set_uniform_f(shader_get_uniform(shd_ssao, "u_fov_scale"), dtan(FOV / 2) * ASPECT, dtan(-FOV / 2));
 	
+	shader_set_uniform_f_array(shader_get_uniform(shd_ssao, "u_ssao_proj_mat"), proj_mat);
+	shader_set_uniform_f(shader_get_uniform(shd_ssao, "u_ssao_radius"), ssao_radius);
+	shader_set_uniform_f(shader_get_uniform(shd_ssao, "u_ssao_bias"), ssao_bias);
+	shader_set_uniform_i(shader_get_uniform(shd_ssao, "u_ssao_sample_count"), ssao_sample_count);
+	
+	shader_set_uniform_f_array(shader_get_uniform(shd_ssao, "u_ssao_samples"), ssao_samples);
+	shader_set_uniform_f_array(shader_get_uniform(shd_ssao, "u_ssao_noise"), ssao_noise);
+	
 	texture_set_stage(shader_get_sampler_index(shd_ssao, "samp_depth"), surface_get_texture_depth(ssao_surf_main));
 	texture_set_stage(shader_get_sampler_index(shd_ssao, "samp_normal"), surface_get_texture(ssao_surf_normal));
 
